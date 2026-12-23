@@ -1,0 +1,14 @@
+{% extends "idees/base.html" %}
+{% block titre %}Les idées{% endblock %}
+{% block contenu %}
+<h1>Les idées</h1>
+{% for idee in idees %}
+<article class="carte">
+  <h2><a href="{% url 'idees:detail' idee.pk %}">{{ idee.titre }}</a></h2>
+  <p>Proposée par {{ idee.auteur.username }} · Statut : {{ idee.get_statut_display }}</p>
+  <span class="votes">{{ idee.nb_votes }} vote{{ idee.nb_votes|pluralize }}</span>
+</article>
+{% empty %}
+<p>Aucune idée pour le moment.</p>
+{% endfor %}
+{% endblock %}
