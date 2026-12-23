@@ -13,6 +13,7 @@
 {% url 'idees:liste' as lien_liste %}
 {% url 'idees:proposer' as lien_proposer %}
 {% url 'idees:moderation' as lien_moderation %}
+{% url 'api-docs' as lien_api %}
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header>
   <a class="marque" href="{{ lien_liste|default:'/' }}">Boîte à idées</a>
@@ -32,5 +33,6 @@
   {% for message in messages %}<p class="message {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
   {% block contenu %}{% endblock %}
 </main>
-</body>
+{% if lien_api %}<footer><a href="{{ lien_api }}">Documentation de l'API</a></footer>
+{% endif %}</body>
 </html>
