@@ -8,6 +8,7 @@ from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from .forms import IdeeForm
 from .models import Idee, Vote
 
 journal = logging.getLogger("idees")
@@ -32,7 +33,19 @@ def detail(request, pk):
     return render(request, "idees/detail.html", {"idee": idee})
 
 
-# Partie C : proposer une idée
+@login_required
+def proposer(request):
+    if request.method == "POST":
+        form = IdeeForm(request.POST)
+        if form.is_valid():
+            idee = form.save(commit=False)
+            idee.auteur = request.user
+            idee.save()
+            messages.success(request, "Votre idée est enregistrée.")
+            return redirect("idees:detail", pk=idee.pk)
+    else:
+        form = IdeeForm()
+    return render(request, "idees/formulaire.html", {"form": form})
 
 
 @require_POST
