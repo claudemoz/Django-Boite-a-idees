@@ -52,7 +52,7 @@ def proposer(request):
 @login_required
 def voter(request, pk):
     idee = get_object_or_404(Idee, pk=pk)
-    if idee.auteur == request.user:
+    if idee.auteur_id == request.user.pk:
         raise PermissionDenied("On ne vote pas pour sa propre idée.")
     _, nouveau = Vote.objects.get_or_create(idee=idee, votant=request.user)
     if nouveau:

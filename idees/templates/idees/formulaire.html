@@ -5,6 +5,9 @@
 <form method="post" class="fiche">
   {% csrf_token %}
   {{ form.as_div }}
-  <button>Proposer</button>
+  <div class="actions">
+    <button>Proposer</button>
+    <a href="{% url 'idees:liste' %}">Annuler</a>
+  </div>
 </form>
 {% endblock %}

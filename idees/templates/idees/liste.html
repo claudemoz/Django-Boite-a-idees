@@ -1,14 +1,23 @@
 {% extends "idees/base.html" %}
 {% block titre %}Les idées{% endblock %}
 {% block contenu %}
-<h1>Les idées</h1>
+<div class="entete">
+  <div>
+    <h1>Les idées</h1>
+    {% if idees %}<p class="infos">{{ idees|length }} idée{{ idees|length|pluralize }}, les plus votées d'abord</p>{% endif %}
+  </div>
+  <a class="bouton" href="{% url 'idees:proposer' %}">Proposer une idée</a>
+</div>
+<div class="panneau">
 {% for idee in idees %}
-<article class="carte">
+<article class="carte cliquable">
   <h2><a href="{% url 'idees:detail' idee.pk %}">{{ idee.titre }}</a></h2>
-  <p>Proposée par {{ idee.auteur.username }} · Statut : {{ idee.get_statut_display }}</p>
+  <p class="infos">Par {{ idee.auteur.username }}, le {{ idee.creee_le|date:"j F Y" }} | <span class="statut-{{ idee.statut }}">{{ idee.get_statut_display }}</span></p>
+  <p class="extrait">{{ idee.description|truncatewords:28 }}</p>
   <span class="votes">{{ idee.nb_votes }} vote{{ idee.nb_votes|pluralize }}</span>
 </article>
 {% empty %}
-<p>Aucune idée pour le moment.</p>
+<p class="vide">Aucune idée pour le moment. Proposez la première !</p>
 {% endfor %}
+</div>
 {% endblock %}

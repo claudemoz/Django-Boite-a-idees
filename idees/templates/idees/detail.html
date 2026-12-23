@@ -1,15 +1,21 @@
 {% extends "idees/base.html" %}
 {% block titre %}{{ idee.titre }}{% endblock %}
 {% block contenu %}
-<h1>{{ idee.titre }}</h1>
-<p>Proposée par {{ idee.auteur.username }}</p>
-{{ idee.description|linebreaks }}
-<p><span class="votes">{{ idee.nb_votes }} vote{{ idee.nb_votes|pluralize }}</span></p>
-{% if user.is_authenticated and user != idee.auteur %}
-<form method="post" action="{% url 'idees:voter' idee.pk %}">
-  {% csrf_token %}
-  <button>Voter</button>
-</form>
-{% endif %}
-<p><a href="{% url 'idees:liste' %}">Retour à la liste</a></p>
+<article class="idee panneau">
+  <h1>{{ idee.titre }}</h1>
+  <p class="infos">Par {{ idee.auteur.username }}, le {{ idee.creee_le|date:"j F Y" }} | <span class="statut-{{ idee.statut }}">{{ idee.get_statut_display }}</span></p>
+  <div class="description">{{ idee.description|linebreaks }}</div>
+  <div class="vote">
+    <span class="votes">{{ idee.nb_votes }} vote{{ idee.nb_votes|pluralize }}</span>
+    {% if not user.is_authenticated %}
+    <a href="{% url 'login' %}?next={% url 'idees:detail' idee.pk %}">Connectez-vous pour voter</a>
+    {% elif user != idee.auteur %}
+    <form method="post" action="{% url 'idees:voter' idee.pk %}">
+      {% csrf_token %}
+      <button>Voter</button>
+    </form>
+    {% endif %}
+  </div>
+</article>
+<p class="retour"><a href="{% url 'idees:liste' %}">Retour à la liste</a></p>
 {% endblock %}

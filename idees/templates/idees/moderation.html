@@ -1,20 +1,27 @@
 {% extends "idees/base.html" %}
 {% block titre %}Modération{% endblock %}
 {% block contenu %}
-<h1>Modération</h1>
+<div class="entete">
+  <div>
+    <h1>Modération</h1>
+    {% if idees %}<p class="infos">{{ idees|length }} idée{{ idees|length|pluralize }} en attente, les plus anciennes d'abord</p>{% endif %}
+  </div>
+</div>
+<div class="panneau">
 {% for idee in idees %}
 <article class="carte">
   <h2><a href="{% url 'idees:detail' idee.pk %}">{{ idee.titre }}</a></h2>
-  <p>Proposée par {{ idee.auteur.username }}</p>
-  {{ idee.description|linebreaks }}
+  <p class="infos">Par {{ idee.auteur.username }}, le {{ idee.creee_le|date:"j F Y" }}</p>
+  <div class="description">{{ idee.description|linebreaks }}</div>
   <span class="votes">{{ idee.nb_votes }} vote{{ idee.nb_votes|pluralize }}</span>
   <form method="post" action="{% url 'idees:statut' idee.pk %}" class="actions">
     {% csrf_token %}
     <button name="statut" value="retenue">Retenir</button>
-    <button name="statut" value="ecartee">Écarter</button>
+    <button class="secondaire" name="statut" value="ecartee">Écarter</button>
   </form>
 </article>
 {% empty %}
-<p>Aucune idée à modérer.</p>
+<p class="vide">Aucune idée à modérer. Les nouvelles propositions apparaîtront ici.</p>
 {% endfor %}
+</div>
 {% endblock %}

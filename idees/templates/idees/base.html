@@ -13,22 +13,22 @@
 {% url 'idees:liste' as lien_liste %}
 {% url 'idees:proposer' as lien_proposer %}
 {% url 'idees:moderation' as lien_moderation %}
+<a class="evitement" href="#contenu">Aller au contenu</a>
 <header>
-  <nav>
-    <a class="marque" href="{{ lien_liste|default:'/' }}">Boîte à idées</a>
-    {% if user.is_authenticated and lien_proposer %}<a href="{{ lien_proposer }}">Proposer une idée</a>{% endif %}
-    {% if perms.idees.moderer_idee and lien_moderation %}<a href="{{ lien_moderation }}">Modération</a>{% endif %}
+  <a class="marque" href="{{ lien_liste|default:'/' }}">Boîte à idées</a>
+  <nav aria-label="Menu principal">
+    {% if perms.idees.moderer_idee and lien_moderation %}<a href="{{ lien_moderation }}"{% if request.path == lien_moderation %} aria-current="page"{% endif %}>Modération</a>{% endif %}
   </nav>
-  <div class="actions">
+  <div class="compte">
     {% if user.is_authenticated %}
-      <span>{{ user.username }}</span>
+      <span title="{{ user.username }}">{{ user.username }}</span>/
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="lien">Déconnexion</button></form>
     {% else %}
       <a href="{% url 'login' %}">Connexion</a>
     {% endif %}
   </div>
 </header>
-<main>
+<main id="contenu" tabindex="-1">
   {% for message in messages %}<p class="message {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
   {% block contenu %}{% endblock %}
 </main>
